@@ -1,0 +1,4 @@
+timestamp,model,variant,language,epochs,minutes,base_val_loss,variant_val_loss,delta_val_loss,variant_dev_bleu,override
+2026-12-19 20:31:09,seq2seq,dropout_0.5,en,3,31.4,3.2393,3.3349,0.0956,0.78,"{""seq2seq"": {""dropout"": 0.5}}"
+2026-12-19 20:38:30,transformer,lr_1e-3,en,3,7.3,3.3276,3.3218,-0.0058,0.29,"{""lr"": {""transformer"": 0.001}}"
+2026-12-19 21:56:26,mt5,lr_1e-4,en,3,77.8,2.3939,2.5768,0.1829,0.23,"{""lr"": {""mt5"": 0.0001}}"

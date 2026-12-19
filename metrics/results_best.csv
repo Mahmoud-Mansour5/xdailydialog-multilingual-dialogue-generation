@@ -1,0 +1,7 @@
+language,model,decoder,perplexity,bleu,rouge_l,distinct_2
+en,mt5,beam,15.5,1.18,0.114,0.0874
+en,seq2seq,greedy,25.59,1.45,0.1345,0.1159
+en,transformer,greedy,23.4,1.9,0.1364,0.1075
+it,mt5,beam,17.61,0.97,0.0551,0.1237
+it,seq2seq,greedy,35.52,0.81,0.0759,0.1459
+it,transformer,greedy,31.77,1.07,0.0816,0.1163

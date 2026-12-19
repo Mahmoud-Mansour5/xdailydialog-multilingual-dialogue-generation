@@ -1,0 +1,10 @@
+model,decoder,en,it,difference (it - en)
+mt5,beam,1.18,0.97,-0.21
+mt5,greedy,0.88,0.25,-0.63
+mt5,sample,0.54,0.38,-0.16
+seq2seq,beam,1.12,0.8,-0.32
+seq2seq,greedy,1.45,0.81,-0.64
+seq2seq,sample,1.02,0.66,-0.36
+transformer,beam,1.59,0.94,-0.65
+transformer,greedy,1.9,1.07,-0.83
+transformer,sample,1.1,0.62,-0.48
