@@ -1,0 +1,7 @@
+language,split,lines,blank_lines,malformed_or_short,kept_dialogues,duplicate_dialogues
+en,train,10548,0,0,10548,39
+en,dev,995,0,0,995,0
+en,test,996,0,0,996,0
+it,train,10548,0,0,10548,36
+it,dev,995,0,0,995,0
+it,test,996,0,0,996,0
