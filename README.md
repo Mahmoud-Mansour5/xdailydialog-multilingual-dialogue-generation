@@ -1,6 +1,17 @@
 # Multilingual Neural Dialogue Generation: English and Italian
 
-NLP course project, Option 2. One notebook trains and evaluates three dialogue-generation architectures on the English and Italian halves of XDailyDialog.
+NLP course project, Option 2. One executed notebook trains and evaluates three dialogue-generation architectures on the English and Italian halves of XDailyDialog: six model runs, one protocol, one evaluation.
+
+**Authors:** Mahmoud Mansour, Mohamed Reda, Israa Hamdy, Lojain Hussien, Omnia Mahmoud.
+
+## Repository contents
+
+- `notebooks/nlp-dialogue-generation-en-it.ipynb`: the executed V3 notebook, with its outputs saved. 37 cells, 20 of the 22 code cells carrying output, and the six figures embedded in the results and qualitative sections. Every number below comes from this run.
+- `notebooks/README.md`: a short note on that notebook.
+- `metrics/`: the CSV tables the run wrote. `evaluation_metrics.csv` has every model, language and decoder; the rest are `results_best.csv`, `results_bleu.csv`, `results_cost.csv`, `results_cross_language.csv`, `experiments.csv`, `training_metrics.csv` (one row per epoch) and `data_quality.csv`.
+- `qualitative/qualitative_en.csv`, `qualitative/qualitative_it.csv`: the same test conversations through all three models, detokenised.
+- `figures/`: the six PNG figures from the run: `eda_lengths.png`, `eda_labels.png`, `training_curves_en.png`, `training_curves_it.png`, `comparison_en.png`, `comparison_it.png`.
+- `requirements.txt`: the pinned CPU requirements file from the notebook's downloadable bundle.
 
 ## Dataset
 
@@ -15,7 +26,7 @@ Each language uses the same three architectures and decoding strategies (greedy,
 | Model | Implementation |
 |---|---|
 | Seq2Seq GRU with Bahdanau attention | Written from scratch in PyTorch. |
-| Transformer encoder-decoder | Written from scratch in PyTorch. It does not use `nn.Transformer*` or `nn.MultiheadAttention`. |
+| Transformer encoder-decoder | Written from scratch in PyTorch. It does not use `nn.Transformer*` or `nn.MultiheadAttention`; the notebook asserts this at runtime. |
 | mT5-small | `google/mt5-small` fine-tuned with Hugging Face Transformers and its SentencePiece tokenizer. The notebook adds an `[en]` or `[it]` language tag to each context. |
 
 ## Test results
@@ -31,7 +42,7 @@ Test-set metrics below use the beam decoder. `BLEU` is the notebook's detokenize
 | Italian | Transformer | 31.77 | 0.94 | 0.0767 | 6 | 3.4046 |
 | Italian | mT5-small | 17.61 | 0.97 | 0.0551 | 5 | 2.4615 |
 
-Perplexity uses different tokenization across architectures: the Seq2Seq and Transformer models use the notebook's word-and-punctuation tokenizer, while mT5 uses SentencePiece subwords. Read the perplexity values with that difference in mind. The other decoder scores and test rows are in `metrics/evaluation_metrics.csv`.
+Perplexity uses different tokenization across architectures: mT5's perplexity is per SentencePiece subword, while the Seq2Seq and Transformer perplexities are per word from the notebook's own tokenizer. The two are not on the same scale, so the perplexity column is only comparable within a tokenization. The other decoder scores and test rows are in `metrics/evaluation_metrics.csv`.
 
 ## Hyperparameter experiments
 
@@ -50,9 +61,11 @@ The full results are in `metrics/experiments.csv`.
 1. Open `notebooks/nlp-dialogue-generation-en-it.ipynb` in Kaggle.
 2. Add the dataset linked above as an input, enable Internet, and select a GPU T4 runtime.
 3. Use **Save & Run All (Commit)**. The notebook checks and records the alignment, trains the six model-language runs, evaluates the three decoders and runs the hyperparameter experiments.
-4. If a run is interrupted, run the notebook again. It saves each completed epoch and run state, skips finished runs and continues until section 15 reports all six models present.
+4. If a run is interrupted, run the notebook again. It saves each completed epoch and run state, skips finished runs and continues until all six models are reported present.
 
-The published V3 run took 10h 43m 41s on 2x Tesla T4. Its notebook metadata reports Python 3.13.16, and the execution output reports PyTorch 2.11.0+cu130.
+## Environment
+
+The published V3 run took 10h 43m 41s on Kaggle with 2x Tesla T4. Its notebook metadata reports Python 3.13.16, and the execution output reports PyTorch 2.11.0+cu130.
 
 `requirements.txt` is copied unchanged from the published `nlp-en-it/requirements.txt` bundle. It is the bundle's pinned CPU set, not a full freeze of the Kaggle GPU image. The file itself says to choose the CPU or CUDA PyTorch build that matches the machine.
 
@@ -65,14 +78,6 @@ The published V3 run took 10h 43m 41s on 2x Tesla T4. Its notebook metadata repo
 | Omnia Mahmoud | Fine-tuning mT5-small in English and Italian. |
 | Lojain Hussien | English Seq2Seq dropout 0.5 and Transformer learning-rate 1e-3 experiments. |
 | Mohamed Reda | English mT5 learning-rate 1e-4 experiment. |
-
-## Repository contents
-
-- `notebooks/`: the published V3 merged notebook, with its outputs.
-- `figures/`: the six PNG figures from the V3 output.
-- `metrics/`: data-quality, evaluation, experiment, result and training-metric CSVs from the V3 output.
-- `qualitative/`: the English and Italian qualitative-example CSVs from the V3 output.
-- `requirements.txt`: the published CPU bundle requirements file described above.
 
 ## Limits noted in the notebook
 
