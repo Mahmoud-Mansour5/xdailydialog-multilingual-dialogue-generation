@@ -10,6 +10,8 @@
 
 **Authors:** Mahmoud Mansour, Mohamed Reda, Israa Hamdy, Lojain Hussien, Omnia Mahmoud
 
+![XDailyDialog](preview-xdaily.png)
+
 ## Contents
 
 - [The task](#the-task)
